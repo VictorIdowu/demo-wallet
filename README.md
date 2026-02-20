@@ -33,9 +33,11 @@ Users can create accounts, fund wallets, transfer money to other users, and with
 | Password hashing| bcryptjs                        |
 | Testing         | Jest + Supertest + ts-jest      |
 
-### Why Mongoose + MongoDB?
+### Why Mongoose + MongoDB? (and why not KnexJS)
 
-MongoDB with Mongoose was chosen as the database layer. Mongoose provides schema validation, middleware hooks, and a clean model abstraction over MongoDB's document store.
+The original requirements listed **KnexJS** and **MongoDB** together. These are incompatible — KnexJS is a SQL-focused query builder that supports MySQL, PostgreSQL, SQLite, and MSSQL. It has no MongoDB support whatsoever. Using KnexJS with MongoDB is not possible.
+
+The correct pairing for MongoDB is either **Mongoose** (an ODM) or the native `mongodb` driver. This implementation uses Mongoose, which provides schema validation, middleware hooks, and a clean model abstraction over MongoDB's document store.
 
 **Transactions require a replica set.** MongoDB multi-document sessions (used for the atomic debit + credit in transfers) only work on replica sets, not standalone instances. The Docker setup runs MongoDB as a single-node replica set (`--replSet rs0`) to enable this. `mongodb-memory-server` also spins up an in-memory replica set for tests.
 
