@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: demo-wallet-mongo
+    ports:
+      - '27017:27017'
+    # Run as a single-node replica set so Mongoose sessions (transactions) work
+    command: ['--replSet', 'rs0', '--bind_ip_all']
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
